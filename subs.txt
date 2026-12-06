@@ -1,3 +1,6 @@
 # هر خط یک آدرس subscription. فرمت خودکار تشخیص داده می‌شود:
 # لینک خام، base64، JSON (xray / sing-box)، YAML (clash)
 https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt
+https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/main/verified/configs_base64.txt
+https://raw.githubusercontent.com/roosterkid/openproxylist/refs/heads/main/V2RAY.txt
+https://raw.githubusercontent.com/ShatakVPN/ConfigForge-V2Ray/main/configs/all.txt
