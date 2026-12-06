@@ -1,0 +1,3 @@
+# هر خط یک آدرس subscription. فرمت خودکار تشخیص داده می‌شود:
+# لینک خام، base64، JSON (xray / sing-box)، YAML (clash)
+https://raw.githubusercontent.com/barry-far/V2ray-Config/main/All_Configs_Sub.txt

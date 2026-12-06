@@ -1,0 +1,52 @@
+name: Verify configs
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: verify
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python deps
+        run: pip install -r requirements.txt
+
+      - name: Install Xray
+        run: |
+          curl -fsSL -o xray.zip https://github.com/XTLS/Xray-core/releases/latest/download/Xray-linux-64.zip
+          mkdir -p xray-bin && unzip -q xray.zip -d xray-bin
+          chmod +x xray-bin/xray
+          ./xray-bin/xray version
+
+      - name: Run verifier
+        env:
+          XRAY_BIN: ./xray-bin/xray
+          MAX_CHECK: "300"
+        run: python verify.py
+
+      - name: Commit verified.txt
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add verified.txt
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "Update verified.txt $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git push
+          fi
